@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Si usas esta aplicación, cítala así."
+title: "VinIA"
+type: software
+version: 1.0.0
+date-released: "2026-12-17"
+license: MIT
+url: "https://fborrasumh.github.io/vinia/"
+authors:
+  - family-names: "Borrás Rocher"
+    given-names: "Fernando"
+    orcid: "https://orcid.org/0000-0002-5519-4573"
+    affiliation: "Universidad Miguel Hernández de Elche"
+  - family-names: "López Lluch"
+    given-names: "David Bernardo"
+    orcid: "https://orcid.org/0000-0001-7901-7208"
+    affiliation: "Universidad Miguel Hernández de Elche"
+  - family-names: "Arias Navarro"
+    given-names: "Irene"
+    orcid: "https://orcid.org/0000-0002-0537-9713"
+    affiliation: "Universidad Miguel Hernández de Elche"
+  - family-names: "Molina Huertas"
+    given-names: "María Ascensión"
+    affiliation: "Profesora externa del Máster Universitario en Viticultura y Enología, UMH"

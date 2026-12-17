@@ -1,0 +1,84 @@
+{
+  "slug": "vinia",
+  "name": "VinIA",
+  "tagline": "Atlas y cata a ciegas de los vinos del mundo",
+  "description": "App docente de vinos del mundo: atlas de 38 zonas, cata a ciegas simulada, fichas de cata, test, simulacro, taller de subzonas y pechakucha, y panel del profesorado con entregas cifradas.",
+  "eyebrow": "Vinos del Mundo · Universidad Miguel Hernández de Elche",
+  "h1": "Del mapa a la copa, *pista a pista*",
+  "lede": "Localiza 38 zonas del Viejo y del Nuevo Mundo, deduce vinos en catas a ciegas simuladas, redacta tus fichas y ensaya el examen y el pechakucha. Funciona sin clave de IA. Al terminar, entregas tu actividad cifrada y solo tu profesor puede abrirla.",
+  "logo_icon": "wine",
+  "ia": true,
+  "lang": "es",
+  "langs": [
+    "es",
+    "en",
+    "pt"
+  ],
+  "i18n": {
+    "en": {
+      "title": "VinIA · Atlas and blind tasting of the wines of the world",
+      "eyebrow": "Wines of the World · Miguel Hernández University of Elche",
+      "h1": "From map to glass, *clue by clue*",
+      "lede": "Locate 38 zones of the Old and New World, deduce wines in simulated blind tastings, write your tasting sheets and rehearse the exam and the pechakucha. It works without an AI key. When you finish, you hand in your activity encrypted and only your teacher can open it."
+    },
+    "pt": {
+      "title": "VinIA · Atlas e prova cega dos vinhos do mundo",
+      "eyebrow": "Vinhos do Mundo · Universidade Miguel Hernández de Elche",
+      "h1": "Do mapa ao copo, *pista a pista*",
+      "lede": "Localize 38 zonas do Velho e do Novo Mundo, deduza vinhos em provas cegas simuladas, redija as suas fichas e ensaie o exame e o pechakucha. Funciona sem chave de IA. No fim, entrega a sua atividade cifrada e só o seu professor a pode abrir."
+    }
+  },
+  "authors": [
+    {
+      "name": "Fernando Borrás Rocher",
+      "given": "Fernando",
+      "family": "Borrás Rocher",
+      "initials": "FB",
+      "orcid": "0000-0002-5519-4573",
+      "affiliation": "Universidad Miguel Hernández de Elche"
+    },
+    {
+      "name": "David Bernardo López Lluch",
+      "given": "David Bernardo",
+      "family": "López Lluch",
+      "initials": "DL",
+      "affiliation": "Universidad Miguel Hernández de Elche",
+      "orcid": "0000-0001-7901-7208"
+    },
+    {
+      "name": "Irene Arias Navarro",
+      "given": "Irene",
+      "family": "Arias Navarro",
+      "initials": "IA",
+      "affiliation": "Universidad Miguel Hernández de Elche",
+      "orcid": "0000-0002-0537-9713"
+    },
+    {
+      "name": "María Ascensión Molina Huertas",
+      "given": "María Ascensión",
+      "family": "Molina Huertas",
+      "initials": "AM",
+      "affiliation": "Profesora externa del Máster Universitario en Viticultura y Enología, UMH"
+    }
+  ],
+  "idea_credit": "Construida a partir de la Guía Docente 2026-2027 de la asignatura 3194, Vinos del Mundo (UMH).",
+  "modules": [
+    "00-utils",
+    "10-persist",
+    "20-providers",
+    "30-verify",
+    "60-nav",
+    "65-i18n",
+    "70-report"
+  ],
+  "app_js": [
+    "mapa.js",
+    "curriculum.js",
+    "preguntas.js",
+    "nucleo.js",
+    "cripto.js",
+    "ui1.js",
+    "ui2.js",
+    "profe.js"
+  ]
+}

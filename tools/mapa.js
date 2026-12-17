@@ -1,0 +1,11 @@
+// Contornos: Natural Earth (dominio público) vía world-atlas. Equirrectangular con corrección de latitud.
+const t=require('/tmp/nm/node_modules/topojson-client'),fs=require('fs');
+const V={v:{f:'countries-50m',o:'countries',b:[-11,33.8,48,53]},n:{f:'land-110m',o:'land',b:[-130,-57,180,66]}};
+const out={};
+for(const k in V){const {f,o,b}=V[k],w=JSON.parse(fs.readFileSync(`/tmp/nm/node_modules/world-atlas/${f}.json`)),lm=(k==='v'?43.5:15)*Math.PI/180,W=1000,s=W/((b[2]-b[0])*Math.cos(lm)),H=Math.round((b[3]-b[1])*s),X=l=>(l-b[0])*Math.cos(lm)*s,Y=l=>(b[3]-l)*s;
+ const tol=k==='v'?1.1:.8;
+ const clip=(r)=>{const ed=[[p=>p[0]>=-5,(a,c)=>(-5-a[0])/(c[0]-a[0])],[p=>p[0]<=W+5,(a,c)=>(W+5-a[0])/(c[0]-a[0])],[p=>p[1]>=-5,(a,c)=>(-5-a[1])/(c[1]-a[1])],[p=>p[1]<=H+5,(a,c)=>(H+5-a[1])/(c[1]-a[1])]];for(const [ins,q] of ed){const n=[];for(let i=0;i<r.length;i++){const a=r[i],c=r[(i+1)%r.length],A=ins(a),C=ins(c);if(A)n.push(a);if(A!==C){const u=q(a,c);n.push([a[0]+(c[0]-a[0])*u,a[1]+(c[1]-a[1])*u]);}}r=n;if(!r.length)return r;}return r;};
+ const dp=(p)=>{if(p.length<3)return p;let m=0,j=0;const a=p[0],c=p.at(-1),L=Math.hypot(c[0]-a[0],c[1]-a[1]);for(let i=1;i<p.length-1;i++){const d=L<1e-6?Math.hypot(p[i][0]-a[0],p[i][1]-a[1]):Math.abs((c[0]-a[0])*(a[1]-p[i][1])-(a[0]-p[i][0])*(c[1]-a[1]))/L;if(d>m){m=d;j=i;}}return m>tol?[...dp(p.slice(0,j+1)).slice(0,-1),...dp(p.slice(j))]:[a,c];};
+ let d='';const g=t.feature(w,w.objects[o]);for(const ft of (g.features||[g])){const q=ft.geometry,ps=q.type==='Polygon'?[q.coordinates]:q.type==='MultiPolygon'?q.coordinates:[];for(const p of ps){let r=clip(p[0].slice(0,-1).map(c=>[X(c[0]),Y(c[1])]));if(r.length<3)continue;r=dp([...r,r[0]]);const xs=r.map(p=>p[0]),ys=r.map(p=>p[1]);if(r.length<4||(Math.max(...xs)-Math.min(...xs))*(Math.max(...ys)-Math.min(...ys))<9||(Math.max(...xs)-Math.min(...xs)>700&&Math.max(...ys)-Math.min(...ys)<60))continue;let px=0,py=0;d+=r.slice(0,-1).map((p,i)=>{const x=Math.round(p[0]),y=Math.round(p[1]),z=i?`l${x-px} ${y-py}`:`M${x} ${y}`;px=x;py=y;return z;}).join('')+'z';}}
+ d=d.replace(/ -/g,'-');out[k]={W,H,b,c:+Math.cos(lm).toFixed(5),d};console.error(k,H,d.length);}
+fs.writeFileSync('src/mapa.js','/* Contornos simplificados de Natural Earth (dominio público), a través de world-atlas. Generado por código: no editar a mano. */\nconst MAPA = '+JSON.stringify(out)+';\n');

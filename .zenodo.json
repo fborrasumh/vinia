@@ -1,0 +1,44 @@
+{
+ "title": "VinIA",
+ "upload_type": "software",
+ "version": "1.0.0",
+ "license": "mit-license",
+ "access_right": "open",
+ "language": "spa",
+ "description": "<p>Atlas y cata a ciegas simulada de los vinos del mundo para la asignatura 3194 (Máster Universitario en Viticultura y Enología, Universidad Miguel Hernández de Elche).</p>",
+ "creators": [
+  {
+   "name": "Borrás Rocher, Fernando",
+   "affiliation": "Universidad Miguel Hernández de Elche",
+   "orcid": "0000-0002-5519-4573"
+  },
+  {
+   "name": "López Lluch, David Bernardo",
+   "affiliation": "Universidad Miguel Hernández de Elche",
+   "orcid": "0000-0001-7901-7208"
+  },
+  {
+   "name": "Arias Navarro, Irene",
+   "affiliation": "Universidad Miguel Hernández de Elche",
+   "orcid": "0000-0002-0537-9713"
+  },
+  {
+   "name": "Molina Huertas, María Ascensión",
+   "affiliation": "Profesora externa del Máster Universitario en Viticultura y Enología, UMH"
+  }
+ ],
+ "keywords": [
+  "vino",
+  "enología",
+  "viticultura",
+  "cata",
+  "docencia universitaria"
+ ],
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/fborrasumh/vinia",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  }
+ ]
+}
